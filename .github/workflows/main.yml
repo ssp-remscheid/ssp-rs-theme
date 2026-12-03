@@ -13,5 +13,5 @@ jobs:
           curl -X POST \
             -L "Accept: application/vnd.github+json" \
             -H "Authorization: Bearer ${{ secrets.WEBSITE_TRIGGER_TOKEN }}" \
-            https://api.github.com/repos/ssp-rs/ssp-rs-website/dispatches \
+            https://api.github.com/repos/ssp-remscheid/ssp-rs.github.io/dispatches \
             -d '{"event_type": "theme-updated"}'
