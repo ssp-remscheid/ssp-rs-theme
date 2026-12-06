@@ -2,11 +2,10 @@
 {{- $menuID := .menuID -}}
 
 {{- with index site.Menus $menuID }}
-<div class="collapse navbar-collapse" id="mainNav"> 
+
   <ul class="navbar-nav ml-auto"> 
     {{- partial "inline/menu/walk.html" (dict "page" $page "menuEntries" .) }} 
   </ul> 
-</div>
 {{- end }}
 
 {{- define "_partials/inline/menu/walk.html" }}
