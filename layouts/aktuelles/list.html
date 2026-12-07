@@ -1,0 +1,40 @@
+{{ define "main" }}
+
+<h1>{{ .Title }}</h1>
+
+{{ $pages := where site.RegularPages "Section" "not in" (slice "veroeffentlichungen" "intern" "ueber-uns") }}
+
+{{ $pages = where $pages "File.BaseFileName" "!=" "datenschutz" }}
+{{ $pages = where $pages "File.BaseFileName" "!=" "impressum" }}
+{{ $pages = where $pages "File.BaseFileName" "!=" "satzung" }}
+
+{{ range first 20 ($pages.ByDate.Reverse) }}
+
+<div class="card shadow-sm mb-4 border-1">
+  <div class="card-body">
+    <small class="text-muted">
+      {{ .Date.Format "02.01.2006" }}
+    </small>
+
+    <h3 class="h4 mt-2">
+      <a href="{{ .RelPermalink }}" class="text-decoration-none">
+        {{ .Title }}
+      </a>
+    </h3>
+
+    <p class="card-text">
+      {{ .Summary | plainify | truncate 250 }}
+    </p>
+
+    <a class="btn btn-outline-primary btn-sm"
+       href="{{ .RelPermalink }}">
+       Weiterlesen →
+    </a>
+  </div>
+</div>
+
+{{ end }}
+
+{{ template "_internal/pagination.html" . }}
+
+{{ end }}

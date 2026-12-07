@@ -1,0 +1,65 @@
+
+{{ define "main" }}
+
+  <h6>{{ .Params.ort }}, {{ .Date.Format "02.01.2006" }} </h6>
+  <h2>{{ .Params.Title }}</h2>
+
+  {{ with .Resources.GetMatch .Params.image }}
+<div class="mb-4">
+  <img src="{{ .RelPermalink }}"
+       class="img-fluid rounded w-50"
+       alt="{{ $.Title }}">
+</div>
+{{ end }}
+
+  <p class="bd-lead"></p>
+  <h3>{{ .Params.Description }}</h3>
+  <div class="d-flex flex-column flex-sm-row">
+    <p class="bd-lead"> 
+
+
+
+      {{ $page := . }}
+      {{ range .Params.downloads }}
+        {{ $download := . }}
+        {{ $res := $page.Resources.GetMatch $download.file }}
+        {{ if $res }}
+          <a href="{{ $res.RelPermalink }}"
+            class="btn btn-primary mb-2 mr-2"
+            download>
+            {{ $download.title }}
+          </a>
+        {{ end }}
+      {{ end }}
+
+
+    </p>
+  </div>
+  {{ if .Params.toc | default true }}
+    <div class="toc-wrapper mb-4">
+        <button
+                class="btn btn-light d-flex justify-content-between align-items-center w-100"
+                type="button"
+                data-toggle="collapse"
+                data-target="#collapseToC"
+                aria-expanded="false"
+                aria-controls="collapseToC">
+            <span>Inhaltsverzeichnis</span>
+            <span class="dropdown-toggle"></span>
+        </button>
+
+        <div class="collapse show" id="collapseToC">
+            <div class="card card-body mt-2 breadcrumb" style="border-color: #cef4be; background-color: #fdfdfd;">
+                <!-- <nav id="TableOfContents"> -->
+                    {{ .TableOfContents }}
+                <!-- </nav> -->
+            </div>
+        </div>
+    </div>
+  {{ end }}
+  <div>
+    {{ .Content }}
+  </div>
+    {{ partial "terms.html" (dict "taxonomy" "tags" "page" .) }}
+ {{ end }}
+
