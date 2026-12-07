@@ -4,7 +4,18 @@
 
    <div class="container text-md-start">  {{ .Content }} 
       <div class="row g-4">  <!-- g-4 = responsive Gutter/Abstand -->
-            {{ range where site.RegularPages "Section" "in" (slice "veroeffentlichung" "schulen" "bildung") }}
+            
+            {{ $pages := where site.RegularPages "Section" "not in" (slice "veroeffentlichungen" "intern" "ueber-uns") }}
+
+            {{ $pages = where $pages "File.BaseFileName" "!=" "datenschutz" }}
+            {{ $pages = where $pages "File.BaseFileName" "!=" "impressum" }}
+            {{ $pages = where $pages "File.BaseFileName" "!=" "satzung" }}
+
+            {{ range first 20 ($pages.ByDate.Reverse) }}
+
+
+
+
               <div class="col-lg-4 col-md-6 col-sm-12">  <!-- 3 Cards/Zeile auf Desktop, 2 auf Tablet, 1 auf Mobile -->
                 <a href="{{ .RelPermalink }}" class="child-link">
                     <div class="card h-100">
